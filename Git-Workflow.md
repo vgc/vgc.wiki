@@ -1,0 +1,187 @@
+Thank you so much for being interested in contributing to this project! In this document, we explain our recommended usage of git within the VGC project.
+
+Apache 2.0 License
+------------------
+
+Before contributing, remember: the VGC Codebase is released under the Apache 2.0 License, and any contribution is implicitly under the terms and conditions of this license. For legal reasons, we will ask you to add your real, full name and email address to the COPYRIGHT file as a separate commit just before merging your first pull request. Anonymous contributions will not be accepted.
+
+Branching Model
+---------------
+
+For now, VGC is in a very early pre-alpha stage, so we keep it extremely simple: we only have one branch, called `master`.
+We enforce this branch to have a simple, linear history, so it looks like this:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-01.png]]
+
+(Note: early commits may not have linear history, as we only enforced starting Dec 8, 2018)
+
+At some point in the future, there should be a feature freeze for VGC 2020. We will create a release branch
+called `2020`, only receiving bug fixes, and it will look like this:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-02.png]]
+
+Fork VGC, Get Local Copy, and Set Upstream
+-------------------------------------------
+
+The first step to contribute is to create a GitHub account (if you do not have one already), and fork this repository:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-03.png]]
+
+If your username is `alice`, this should have created a fork at `github.com/alice/vgc`. Open a terminal and clone this repository on your local machine:
+
+```
+git clone https://github.com/alice/vgc.git
+cd vgc
+```
+
+At this point, we have three copies of VGC: the central GitHub repo `github.com/vgc/vgc`, your GitHub fork `github.com/alice/vgc`, and your local copy, for example `/home/alice/vgc`:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-04.png]]
+
+Now, let's tell your local repo about the existence of the central repo, which we call `upstream`:
+
+```
+git remote add upstream git@github.com:vgc/vgc.git
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-05.png]]
+
+You can check at any time which remote repos your local repo knows about:
+
+```
+$ git remote -v
+origin  https://github.com/alice/vgc.git (fetch)
+origin  https://github.com/alice/vgc.git (push)
+upstream        git@github.com:vgc/vgc.git (fetch)
+upstream        git@github.com:vgc/vgc.git (push)
+```
+
+Discuss with Project Members :)
+-------------------------------
+
+The first step is to identify a bug you would like to fix, or a feature you would like to implement. Go to https://github.com/vgc/vgc/issues and pick one! Create new issues as needed. Especially for features, it is **very** important to first discuss on the issue page the fact that you would like to work on this particular issue, and what changes do you envision. This makes the process much smoother and start building trust, which in turn makes it much more likely that your change will be accepted.
+
+We take stability and user experience very seriously, therefore new features will be very strictly reviewed and accepted only when they meet the highest standard of quality and integrate nicely within the overall design. Be prepared to be asked a lot of changes, ranging from complicated refactoring to simple stylistic changes (function names, etc.). We know that this can be a bit frustrating and requires a lot of patience, however we will help you as much as we possibly can in this process.
+
+Start Working on an Issue
+-------------------------
+
+Any commit must have a corresponding GitHub issue. Let's assume it's https://github.com/vgc/vgc/issues/49.
+
+Create a new branch `gh49` from `master` in your local repo:
+
+```
+git checkout master
+git checkout -b gh49
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-06.png]]
+
+(In the future, instead of always branching off `master`, you'll have to choose between branching off `master` or a release branch, depending on whether you're fixing a bug affecting a feature-frozen version)
+
+Edit some files and commit your changes.
+
+```
+[edit files]
+git add -A
+git commit -m "Improve something (#49)"
+[edit files]
+git add -A
+git commit  -m "Improve something else (#49)"
+git checkout -b gh49
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-07.png]]
+
+Note to advanced git users: your commits will eventually be squashed, but separating into several commits can be useful for yourself and during code review. Please do not rebase or squash commits that you've already pushed to origin for code review: this would mess up the local copy of your reviewer, as well as the GitHub pull request page.
+
+Push your changes to your `origin` remote repo:
+
+```
+git push --set-upstream origin gh49
+```
+
+The option `--set-upstream` is only needed the first time you `push` in this branch, in order to let git know which remote branch this local branch is tracking.
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-08.png]]
+
+Code Review
+-----------
+
+Now, go to https://github.com/vgc/vgc, and open a pull request from this branch:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-09.png]]
+
+A project member, let's call him `bob`, should start reviewing your changes. He will typically bring your changes in his local machine for inspecting and testing the code, like so:
+
+```
+~bob$ git remote add alice git@github.com:alice/vgc.git
+~bob$ git checkout -b gh49 alice/gh49
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-10.png]]
+
+At this point, he may discuss the changes with you, and suggest a few improvements to the code before it can be accepted. You can then perform these modifications locally:
+
+```
+[edit files]
+git add -A
+git commit -m "Implement Bob's annoying suggestions (#49)"
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-11.png]]
+
+And push them to you GitHub fork:
+
+```
+git push
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-12.png]]
+
+Your reviewer will then be able to get these new modifications and test again:
+
+```
+~bob$ git pull
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-13.png]]
+
+Integrate the Pull Request into `master`
+----------------------------------------
+
+Once your code is perfect and ready to be integrated into the main VGC codebase, the reviewer will squash and merge you changes to master.
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-14.png]]
+
+This creates a brand new commit in the master branch (unrelated to your previous commits as far as git is concerned), but contains the exact same changes:
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-15.png]]
+
+You can now safely sync with upstream to get the squashed commit:
+
+```
+git checkout master
+git fetch upstream
+git merge --ff-only upstream/master
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-16.png]]
+
+Push it to your GitHub fork:
+```
+git push
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-17.png]]
+
+And delete your temporary `gh49` branches:
+
+```
+git push origin --delete gh49
+git branch -D gh49
+```
+
+[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-18.png]]
+
+Congratulations, you're all done! Thank you again so much for your contribution :)
