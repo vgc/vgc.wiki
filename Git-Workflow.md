@@ -8,7 +8,7 @@ Before contributing, remember: the VGC Codebase is released under the Apache 2.0
 Branching Model
 ---------------
 
-For now, VGC is in a very early pre-alpha stage, so we keep it extremely simple: we only have one branch, called `master`.
+For now, VGC is in a very early alpha stage, so we keep it extremely simple: we only have one branch, called `master`.
 We enforce this branch to have a simple, linear history, so it looks like this:
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-01.png]]
@@ -16,9 +16,7 @@ We enforce this branch to have a simple, linear history, so it looks like this:
 (Note: early commits may not have linear history, as we only enforced starting Dec 8, 2018)
 
 At some point in the future, there should be a feature freeze for VGC 2020. We will create a release branch
-called `2020`, only receiving bug fixes, and it will look like this:
-
-[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-02.png]]
+called `2020`. Bug fixes targeting VGC 2020 should still happen in the `master` branch, and be cherry-picked for integration to the `2020`, using a [trunk-based](https://trunkbaseddevelopment.com/branch-for-release/) branching model.
 
 Fork VGC, Get Local Copy, and Set Upstream
 -------------------------------------------
@@ -68,7 +66,7 @@ Start Working on an Issue
 
 Any commit must have a corresponding GitHub issue. Let's assume it's https://github.com/vgc/vgc/issues/49.
 
-Create a new branch `gh49` from `master` in your local repo:
+Create a new branch `gh49` (or `gh49a`, `gh49b`, etc. if you're planning to have several pull requests targeting the same issue) from `master` in your local repo:
 
 ```
 git checkout master
@@ -76,8 +74,6 @@ git checkout -b gh49
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-06.png]]
-
-(In the future, instead of always branching off `master`, you'll have to choose between branching off `master` or a release branch, depending on whether you're fixing a bug affecting a feature-frozen version)
 
 Edit some files and commit your changes.
 
