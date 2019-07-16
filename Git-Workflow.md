@@ -181,3 +181,13 @@ git branch -D gh49
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-18.png]]
 
 Congratulations, you're all done! Thank you again so much for your contribution :)
+
+Note: once the pull request has been merged, you can automate all the remaining steps presented above by simply calling `git finalize gh49` after adding this to your `.gitconfig`:
+
+```
+[alias]
+    meld = difftool --tool=meld --dir-diff
+    finalize = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push && git push origin --delete $1 && git branch -D
+```
+
+(the missing `$1` at the end is volontary, because the argument provided is still appended after substitution takes place, see: https://stackoverflow.com/a/25915221)
