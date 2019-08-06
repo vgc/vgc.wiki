@@ -89,17 +89,24 @@ git checkout -b gh49
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-07.png]]
 
-Note to advanced git users: your commits will eventually be squashed, but separating into several commits can be useful for yourself and during code review. Please do not rebase or squash commits that you've already pushed to origin for code review: this would mess up the local copy of your reviewer, as well as the GitHub pull request page.
+Note that your commits will eventually be squashed, but separating into several commits can be useful for yourself and during code review. Please do not rebase or squash commits that you've already pushed to origin for code review: this would mess up the local copy of your reviewer, as well as the GitHub pull request page.
 
-Push your changes to your `origin` remote repo:
+Finally, you can push your changes to your `origin` remote repo:
 
 ```
 git push --set-upstream origin gh49
 ```
 
-The option `--set-upstream` is only needed the first time you `push` in this branch, in order to let git know which remote branch this local branch is tracking.
-
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-08.png]]
+
+The option `--set-upstream` (or `-u` for short) is only needed the first time you push from a new local branch, in order to tell git to create and track a new remote branch. For convenience, you can add the [following alias](https://stackoverflow.com/a/57375651/1951907) to your `.gitconfig`, so that you can more simply type `git push-upstream` instead of `git push --set-upstream origin gh49`:
+
+```
+[alias]
+    push-upstream = !git push --set-upstream origin $(git symbolic-ref --short HEAD)
+```
+
+
 
 Code Review
 -----------
@@ -190,4 +197,4 @@ Note: once the pull request has been merged, you can automate all the remaining 
     finalize = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push && git push origin --delete $1 && git branch -D
 ```
 
-(the missing `$1` at the end is volontary, because the argument provided is still appended after substitution takes place, see: https://stackoverflow.com/a/25915221)
+(the missing `$1` at the end is intentional, because the argument provided is still appended after substitution takes place, see: https://stackoverflow.com/a/25915221)
