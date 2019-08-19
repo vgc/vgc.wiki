@@ -193,7 +193,6 @@ Note: once the pull request has been merged, you can automate all the remaining 
 
 ```
 [alias]
-    meld = difftool --tool=meld --dir-diff
     finalize = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push && git push origin --delete $1 && git branch -D
 ```
 
