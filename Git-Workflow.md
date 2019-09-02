@@ -64,7 +64,7 @@ We take stability and user experience very seriously, therefore new features wil
 Start Working on an Issue
 -------------------------
 
-Any commit must have a corresponding GitHub issue. Let's assume it's https://github.com/vgc/vgc/issues/49.
+Any bug fix or feature implementation must have a corresponding GitHub issue. Let's assume it's https://github.com/vgc/vgc/issues/49.
 
 Create a new branch `gh49` (or `gh49a`, `gh49b`, etc. if you're planning to have several pull requests targeting the same issue) from `master` in your local repo:
 
@@ -74,6 +74,8 @@ git checkout -b gh49
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-06.png]]
+
+(Note: low-risk changes such as fixing a typo, improving documentation, or improving code comments/formatting don't necessarily need a corresponding GitHub issue. In this case, use a branch name such as `typo/2019-09-02/there-their` to make name collisions unlikely. Allowed prefixes are: `typo|doc|comment|format`)
 
 Edit some files and commit your changes.
 
