@@ -195,7 +195,8 @@ Note: once the pull request has been merged, you can automate all the remaining 
 
 ```
 [alias]
-    finalize = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push && git push origin --delete $1 && git branch -D
+    pull-upstream = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push
+    finalize = !git pull-upstream && git push origin --delete $1 && git branch -D
 ```
 
 (the missing `$1` at the end is intentional, because the argument provided is still appended after substitution takes place, see: https://stackoverflow.com/a/25915221)
