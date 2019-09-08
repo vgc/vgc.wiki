@@ -39,7 +39,7 @@ At this point, we have three copies of VGC: the central GitHub repo `github.com/
 Now, let's tell your local repo about the existence of the central repo, which we call `upstream`:
 
 ```
-git remote add upstream git@github.com:vgc/vgc.git
+git remote add upstream https://github.com/vgc/vgc.git
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-05.png]]
@@ -50,8 +50,8 @@ You can check at any time which remote repos your local repo knows about:
 $ git remote -v
 origin  https://github.com/alice/vgc.git (fetch)
 origin  https://github.com/alice/vgc.git (push)
-upstream        git@github.com:vgc/vgc.git (fetch)
-upstream        git@github.com:vgc/vgc.git (push)
+upstream        https://github.com:vgc/vgc.git (fetch)
+upstream        https://github.com:vgc/vgc.git (push)
 ```
 
 Discuss with Project Members :)
