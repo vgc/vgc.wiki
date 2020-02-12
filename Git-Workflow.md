@@ -5,18 +5,32 @@ Apache 2.0 License
 
 Before contributing, remember: the VGC Codebase is released under the Apache 2.0 License, and any contribution is implicitly under the terms and conditions of this license. For legal reasons, we will ask you to add your real, full name and email address to the COPYRIGHT file as a separate commit just before merging your first pull request. Anonymous contributions will not be accepted.
 
+Git Aliases
+-----------
+
+We use three convenient aliases called `git sync-upstream`, `git publish` and `git finalize`. Add them to your `.gitconfig` to make your life easier:
+
+```
+[alias]
+    branch-name = "!git rev-parse --abbrev-ref HEAD"
+    sync-upstream = "!git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push"
+    publish-branch-force  = "!f() { git push -u origin $1; }; f"
+    finalize-branch-force = "!f() { git sync-upstream && git push origin --delete $1 && git branch -D $1; }; f"
+    publish-branch  = "!f() { [ $1 != 'master' ] && git publish-branch-force $1 || echo 'Error: cannot publish master branch.'; }; f"
+    finalize-branch = "!f() { [ $1 != 'master' ] && git finalize-branch-force $1 || echo 'Error: cannot finalize master branch.'; }; f"
+    publish  = "!git publish-branch $(git branch-name)"
+    finalize = "!git finalize-branch $(git branch-name)"
+```
+
 Branching Model
 ---------------
 
-For now, VGC is in a very early alpha stage, so we keep it extremely simple: we only have one branch, called `master`.
-We enforce this branch to have a simple, linear history, so it looks like this:
+For now, VGC is still in alpha stage, so we only have one branch, called `master`. This branch is also called the "alpha branch", and it has a simple, linear history:
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-01.png]]
 
-(Note: early commits may not have linear history, as we only enforced starting Dec 8, 2018)
-
-At some point in the future, there should be a feature freeze for VGC 2020. We will create a release branch
-called `2020`. Bug fixes targeting VGC 2020 should still happen in the `master` branch, and be cherry-picked for integration to the `2020`, using a [trunk-based](https://trunkbaseddevelopment.com/branch-for-release/) branching model.
+At some point in the future, there will be a feature freeze for VGC 1.0, and we will create a "beta branch"
+called `1.x`. Bug fixes targeting VGC 1.x should still happen in `master`, but be cherry-picked for integration to `1.x`, using a [trunk-based](https://trunkbaseddevelopment.com/branch-for-release/) branching model.
 
 Fork VGC, Get Local Copy, and Set Upstream
 -------------------------------------------
@@ -93,22 +107,19 @@ git checkout -b gh49
 
 Note that your commits will eventually be squashed, but separating into several commits can be useful for yourself and during code review. Please do not rebase or squash commits that you've already pushed to origin for code review: this would mess up the local copy of your reviewer, as well as the GitHub pull request page.
 
-Finally, you can push your changes to your `origin` remote repo:
+Finally, you can publish your changes to your origin repo:
 
 ```
-git push --set-upstream origin gh49
+git publish
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-08.png]]
 
-The option `--set-upstream` (or `-u` for short) is only needed the first time you push from a new local branch, in order to tell git to create and track a new remote branch. For convenience, you can add the [following alias](https://stackoverflow.com/a/57375651/1951907) to your `.gitconfig`, so that you can more simply type `git push-upstream` instead of `git push --set-upstream origin gh49`:
+This creates a new branch in the `origin` repo, and pushes your changes to this new branch. Note that `git publish` isn't an official git command, but a custom alias (see "Git Aliases" above). It is equivalent to the following:
 
 ```
-[alias]
-    push-upstream = !git push --set-upstream origin $(git symbolic-ref --short HEAD)
+git push --set-upstream origin <current-branch>
 ```
-
-
 
 Code Review
 -----------
@@ -136,13 +147,15 @@ git commit -m "Implement Bob's annoying suggestions (#49)"
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-11.png]]
 
-And push them to you GitHub fork:
+And push them to your origin repo:
 
 ```
 git push
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-12.png]]
+
+(Note: you only need `publish` the first time, then `push`)
 
 Your reviewer will then be able to get these new modifications and test again:
 
@@ -163,40 +176,23 @@ This creates a brand new commit in the master branch (unrelated to your previous
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-15.png]]
 
-You can now safely sync with upstream to get the squashed commit:
+You can now sync with upstream and delete your temporary `gh49` branches in one command:
 
 ```
-git checkout master
-git fetch upstream
-git merge --ff-only upstream/master
-```
-
-[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-16.png]]
-
-Push it to your GitHub fork:
-```
-git push
-```
-
-[[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-17.png]]
-
-And delete your temporary `gh49` branches:
-
-```
-git push origin --delete gh49
-git branch -D gh49
+git finalize
 ```
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-18.png]]
 
+Note that `git finalize` isn't an official git command, but a custom alias (see "Git Aliases" above). It is equivalent to the following:
+
+```
+git checkout master                  # Go back to your master branch
+git fetch upstream                   # Fetch squashed-and-merged commit from upstream 
+git merge --ff-only upstream/master  # Add it to your local master branch
+git push                             # Add it to your origin master branch
+git push origin --delete gh49        # Delete your origin gh49 branch
+git branch -D gh49                   # Delete your local gh49 branch
+```
+
 Congratulations, you're all done! Thank you again so much for your contribution :)
-
-Note: once the pull request has been merged, you can automate all the remaining steps presented above by simply calling `git finalize gh49` after adding this to your `.gitconfig`:
-
-```
-[alias]
-    pull-upstream = !git checkout master && git fetch upstream && git merge --ff-only upstream/master && git push
-    finalize = !git pull-upstream && git push origin --delete $1 && git branch -D
-```
-
-(the missing `$1` at the end is intentional, because the argument provided is still appended after substitution takes place, see: https://stackoverflow.com/a/25915221)
