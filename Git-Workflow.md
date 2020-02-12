@@ -115,7 +115,7 @@ git publish
 
 [[https://github.com/vgc/wiki-images/blob/master/git-workflow/git-workflow-images-08.png]]
 
-This creates a new branch in the `origin` repo, and pushes your changes to this new branch. Note that `git publish` isn't an official git command, but a custom alias (see "Git Aliases" above). It is equivalent to the following:
+This creates a new branch in the origin repo, and pushes your changes to this new branch. Note that `git publish` isn't an official git command, but a custom alias (see "Git Aliases" above). It is equivalent to the following:
 
 ```
 git push --set-upstream origin <current-branch>
@@ -187,12 +187,13 @@ git finalize
 Note that `git finalize` isn't an official git command, but a custom alias (see "Git Aliases" above). It is equivalent to the following:
 
 ```
+b=$(git rev-parse --abbrev-ref HEAD) # Get name of current feature branch
 git checkout master                  # Go back to your master branch
 git fetch upstream                   # Fetch squashed-and-merged commit from upstream 
 git merge --ff-only upstream/master  # Add it to your local master branch
 git push                             # Add it to your origin master branch
-git push origin --delete gh49        # Delete your origin gh49 branch
-git branch -D gh49                   # Delete your local gh49 branch
+git push origin --delete $b          # Delete your origin feature branch
+git branch -D $b                     # Delete your local feature branch
 ```
 
-Congratulations, you're all done! Thank you again so much for your contribution :)
+Congratulations, you're all done! Thank you for your contribution :)
