@@ -189,7 +189,7 @@ Note that `git finalize` isn't an official git command, but a custom alias (see 
 ```
 b=$(git rev-parse --abbrev-ref HEAD) # Get name of current feature branch
 git checkout master                  # Go back to your master branch
-git fetch upstream                   # Fetch squashed-and-merged commit from upstream 
+git fetch upstream                   # Fetch squash-and-merged commit from upstream 
 git merge --ff-only upstream/master  # Add it to your local master branch
 git push                             # Add it to your origin master branch
 git push origin --delete $b          # Delete your origin feature branch
