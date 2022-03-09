@@ -42,7 +42,7 @@ The first step to contribute is to create a GitHub account (if you do not have o
 If your username is `alice`, this should have created a fork at `github.com/alice/vgc`. Open a terminal and clone this repository on your local machine:
 
 ```
-git clone https://github.com/alice/vgc.git
+git clone --recurse-submodules https://github.com/alice/vgc.git
 cd vgc
 ```
 
