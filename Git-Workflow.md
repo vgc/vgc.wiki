@@ -131,7 +131,8 @@ Now, go to https://github.com/vgc/vgc, and open a pull request from this branch:
 A project member, let's call him `bob`, should start reviewing your changes. He will typically bring your changes in his local machine for inspecting and testing the code, like so:
 
 ```
-~bob$ git remote add alice git@github.com:alice/vgc.git
+~bob$ git remote add alice https://github.com/alice/vgc
+~bob$ git fetch alice
 ~bob$ git checkout -b gh49 alice/gh49
 ```
 
